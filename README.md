@@ -1,3 +1,5 @@
+
+
 # websockets-monoio
 
 [![Crates.io](https://img.shields.io/crates/v/websockets-monoio.svg)](https://crates.io/crates/websockets-monoio)
@@ -118,7 +120,7 @@ Further examples live in `examples/`:
 
 ## API overview
 
-- `WsClient::connect(url, extra_headers)` performs DNS resolution, TCP/TLS setup, and the HTTP upgrade handshake before returning a `WebSocket<WsStream>`.
+- `WsClient::connect(url, extra_headers)` performs DNS resolution, TCP/TLS setup, and the HTTP upgrade handshake before returning a `WsClient` that wraps a `WebSocket<WsStream>`.
 - `WsClient::into_inner()` gives direct access to the underlying `fastwebsockets::WebSocket`.
 - `WsStream` is the enum used by the client (`Plain` TCP or `Tls` over TCP). It implements `monoio_compat::AsyncRead` and `AsyncWrite`.
 - Supporting modules such as `http_upgrade`, `tls`, and `url` are re-exported for advanced use-cases if you want to build your own handshake flow.
